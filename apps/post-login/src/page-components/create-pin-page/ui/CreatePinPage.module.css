@@ -1,0 +1,47 @@
+.page {
+  @apply max-w-[880px] mx-auto pt-2 pb-12;
+}
+
+.header {
+  @apply flex items-center justify-between mb-7;
+}
+
+.title {
+  @apply m-0 text-xl font-bold text-pin-dark;
+}
+
+.headerActions {
+  @apply flex items-center gap-4;
+}
+
+.publish {
+  @apply px-5 py-3 border-0 rounded-pin bg-pin-red text-pin-white text-base font-semibold cursor-pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.publish:hover:not(:disabled) {
+  @apply bg-pin-red-hover;
+}
+
+.publish:disabled {
+  @apply opacity-[0.45] cursor-not-allowed;
+}
+
+@media (max-width: 720px) {
+  .page {
+    @apply pb-8;
+  }
+
+  .header {
+    @apply flex-col items-stretch gap-3 mb-5;
+  }
+
+  .headerActions {
+    @apply justify-end;
+  }
+
+  .publish {
+    @apply w-full;
+  }
+}

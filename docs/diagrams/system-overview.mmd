@@ -1,0 +1,39 @@
+flowchart TB
+  subgraph users [Users]
+    LU[Logged-in User]
+    LO[Logged-out User]
+    GB[Google Bot]
+  end
+
+  subgraph monorepo [pnpm + Turborepo Monorepo]
+    subgraph postlogin [post-login :5173 React + Vite CSR]
+      SF[Search Feed]
+      CP[Create Pin]
+      VM[Virtualized Masonry Grid]
+      ZQ[Zustand + TanStack Query]
+    end
+    subgraph shared [Shared Packages]
+      PKG["ui-components · types · api-client"]
+    end
+    subgraph prelogin [pre-login :3000 Next.js SSR + BFF]
+      AUTH[Auth]
+      API[API Routes]
+      SEO[Public SEO Pages]
+      META["Metadata / JSON-LD"]
+    end
+  end
+
+  subgraph data [Data layer]
+    SQL[(SQLite)]
+    UPL[Uploads]
+    UNS[Unsplash API]
+  end
+
+  LU --> postlogin
+  LO --> prelogin
+  GB --> prelogin
+  postlogin --> PKG
+  PKG --> prelogin
+  prelogin --> SQL
+  prelogin --> UPL
+  prelogin --> UNS

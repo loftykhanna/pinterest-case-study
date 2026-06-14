@@ -1,0 +1,45 @@
+.button {
+  @apply inline-flex items-center justify-center gap-2 border-0 rounded-pin font-semibold text-base cursor-pointer;
+  font-family: inherit;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.button:disabled {
+  @apply opacity-60 cursor-not-allowed;
+}
+
+.primary {
+  @apply bg-pin-red text-pin-white px-4 py-3;
+}
+
+.primary:hover:not(:disabled) {
+  @apply bg-pin-red-hover;
+}
+
+.secondary {
+  @apply bg-pin-gray-light text-pin-dark px-4 py-3;
+}
+
+.secondary:hover:not(:disabled) {
+  @apply bg-pin-border;
+}
+
+.ghost {
+  @apply bg-transparent text-pin-dark px-3 py-2;
+}
+
+.ghost:hover:not(:disabled) {
+  @apply bg-pin-gray-light;
+}
+
+.fullWidth {
+  @apply w-full;
+}
+
+.sm {
+  @apply px-3 py-2 text-sm;
+}
+
+.lg {
+  @apply px-5 py-3.5 text-[17px];
+}

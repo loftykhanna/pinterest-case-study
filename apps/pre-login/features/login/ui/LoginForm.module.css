@@ -1,0 +1,23 @@
+.form {
+  @apply flex flex-col gap-4 w-full max-w-[400px];
+}
+
+.title {
+  @apply m-0 text-[32px] font-bold text-pin-red;
+}
+
+.subtitle {
+  @apply m-0 mb-2 text-pin-gray text-base;
+}
+
+.error {
+  @apply m-0 text-pin-red text-sm;
+}
+
+.demo {
+  @apply mt-2 text-[13px] text-pin-gray text-center;
+}
+
+.demo code {
+  @apply bg-pin-gray-light px-1.5 py-0.5 rounded text-xs;
+}

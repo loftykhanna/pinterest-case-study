@@ -1,0 +1,35 @@
+.page {
+  @apply flex min-h-screen;
+}
+
+.hero {
+  @apply flex-1 bg-pin-gray-light flex items-center justify-center p-12;
+}
+
+.pinGrid {
+  @apply gap-4 max-w-[400px];
+  display: grid;
+  grid-template-columns: repeat(3, 120px);
+}
+
+.pin {
+  @apply rounded-pin w-full;
+}
+
+.formSection {
+  @apply shrink-0 w-[480px] flex items-center justify-center p-12 bg-pin-white;
+}
+
+@media (max-width: 768px) {
+  .page {
+    @apply flex-col;
+  }
+
+  .hero {
+    @apply hidden;
+  }
+
+  .formSection {
+    @apply flex-1 px-6 py-8;
+  }
+}

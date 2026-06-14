@@ -1,0 +1,25 @@
+.wrapper {
+  @apply flex flex-col gap-1.5;
+}
+
+.input {
+  @apply w-full px-4 py-3 border-2 border-pin-border rounded-pin text-base text-pin-dark bg-pin-white outline-none;
+  font-family: inherit;
+  transition: border-color 0.15s;
+}
+
+.input:focus {
+  @apply border-pin-gray;
+}
+
+.input::placeholder {
+  @apply text-pin-gray;
+}
+
+.inputError {
+  @apply border-pin-red;
+}
+
+.error {
+  @apply text-[13px] text-pin-red;
+}

@@ -1,0 +1,48 @@
+.dropzone {
+  @apply relative rounded-pin-lg min-h-[420px] flex flex-col items-center justify-center bg-pin-gray-light overflow-hidden cursor-pointer;
+  transition: background 0.15s;
+}
+
+.dropzonePreview {
+  @apply min-h-0 bg-transparent rounded-pin-lg shadow-pin;
+}
+
+.dragging {
+  @apply bg-[#e2e2e2];
+}
+
+.invalid {
+  @apply outline outline-2 outline-pin-red -outline-offset-2;
+}
+
+.placeholder {
+  @apply flex flex-col items-center justify-center text-center px-6 py-8 w-full h-full min-h-[420px];
+}
+
+.icon {
+  @apply w-12 h-12 mb-4 text-pin-dark;
+}
+
+.mainText {
+  @apply m-0 mb-6 text-base font-semibold text-pin-dark;
+}
+
+.hint {
+  @apply m-0 text-xs leading-snug text-pin-gray max-w-[220px];
+}
+
+.hiddenInput {
+  @apply hidden;
+}
+
+.preview {
+  @apply w-full max-h-[520px] object-contain block rounded-pin-lg;
+}
+
+.editButton {
+  @apply absolute top-3 right-3 w-9 h-9 flex items-center justify-center rounded-full bg-pin-white text-pin-dark shadow-pin;
+}
+
+.error {
+  @apply mt-2 text-[13px] text-pin-red;
+}

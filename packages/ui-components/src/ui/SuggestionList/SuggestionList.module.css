@@ -1,0 +1,21 @@
+.list {
+  @apply absolute left-0 right-0 bg-pin-white rounded-pin shadow-pin-hover list-none m-0 py-2 z-[100] max-h-80 overflow-y-auto;
+  top: calc(100% + 4px);
+}
+
+.item {
+  @apply px-4 py-2.5 text-[15px] cursor-pointer text-pin-dark;
+}
+
+.item:hover,
+.itemActive {
+  @apply bg-pin-gray-light;
+}
+
+.loading {
+  @apply px-4 py-3 text-pin-gray text-sm;
+}
+
+.empty {
+  @apply px-4 py-3 text-pin-gray text-sm;
+}

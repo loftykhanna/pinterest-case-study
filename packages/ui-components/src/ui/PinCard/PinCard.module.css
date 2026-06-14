@@ -1,0 +1,28 @@
+.card {
+  @apply rounded-pin overflow-hidden bg-pin-white shadow-pin cursor-pointer w-full;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.card:hover {
+  @apply shadow-pin-hover -translate-y-0.5;
+}
+
+.imageWrapper {
+  @apply relative w-full overflow-hidden bg-pin-gray-light;
+}
+
+.image {
+  @apply w-full h-full block object-cover;
+}
+
+.content {
+  @apply p-3;
+}
+
+.title {
+  @apply m-0 text-sm font-semibold text-pin-dark leading-snug line-clamp-2;
+}
+
+.description {
+  @apply mt-1.5 mb-0 text-[13px] text-pin-gray leading-snug line-clamp-2;
+}

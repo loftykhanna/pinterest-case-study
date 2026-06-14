@@ -1,0 +1,57 @@
+.detail {
+  @apply max-w-[1000px] mx-auto;
+}
+
+.backLink {
+  @apply inline-block mb-6 text-pin-gray no-underline text-[15px] font-medium;
+}
+
+.backLink:hover {
+  @apply text-pin-red;
+}
+
+.layout {
+  @apply flex gap-10 items-start;
+}
+
+.imageColumn {
+  @apply shrink-0 max-w-[600px] w-full;
+}
+
+.image {
+  @apply w-full h-auto rounded-pin-lg shadow-pin-hover;
+}
+
+.contentColumn {
+  @apply flex-1 min-w-0;
+}
+
+.title {
+  @apply m-0 mb-4 text-[28px] font-bold leading-snug text-pin-dark;
+}
+
+.description {
+  @apply m-0 mb-6 text-base leading-relaxed text-pin-dark whitespace-pre-wrap;
+}
+
+.tags {
+  @apply flex flex-wrap gap-2;
+}
+
+.tag {
+  @apply px-3 py-1.5 bg-pin-gray-light rounded-[20px] text-[13px] text-pin-gray;
+}
+
+.status {
+  @apply text-center py-12 px-6 text-pin-gray;
+}
+
+@media (max-width: 768px) {
+  .layout {
+    @apply flex-col;
+  }
+
+  .imageColumn {
+    @apply max-w-full;
+  }
+}

@@ -1,0 +1,15 @@
+sequenceDiagram
+  participant U as User
+  participant CSR as "React CSR :5173"
+  participant BFF as "Next.js BFF :3000"
+  participant DB as SQLite
+  participant UNS as Unsplash
+
+  U->>CSR: Search nature
+  CSR->>BFF: GET /api/search
+  BFF->>DB: Search user pins FTS5
+  DB-->>BFF: Results
+  BFF->>UNS: Search nature
+  UNS-->>BFF: Photos
+  BFF-->>CSR: Merged feed
+  CSR-->>U: Virtualized Masonry Grid

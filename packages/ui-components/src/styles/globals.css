@@ -1,0 +1,15 @@
+@import './theme.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--pin-font);
+  color: var(--pin-dark);
+  background: var(--pin-bg);
+  -webkit-font-smoothing: antialiased;
+}

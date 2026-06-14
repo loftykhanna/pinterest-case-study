@@ -1,0 +1,21 @@
+sequenceDiagram
+  participant User
+  participant CSR as "React App :5173"
+  participant BFF as "Next.js :3000"
+  participant DB as SQLite
+  participant Bot as Google Bot
+
+  User->>CSR: Create Pin
+  CSR->>BFF: POST /api/upload
+  BFF-->>CSR: image.webp
+  CSR->>BFF: POST /api/pins
+  BFF->>DB: Save Pin
+  DB-->>BFF: UUID
+  BFF-->>CSR: Pin Created
+  User->>CSR: Open Pin
+  CSR->>BFF: GET /public/pin/uuid
+  BFF->>DB: Fetch Pin
+  DB-->>BFF: Pin Data
+  BFF-->>User: SSR HTML + Metadata
+  Bot->>BFF: Crawl Pin URL
+  BFF-->>Bot: HTML + JSON-LD + OG Tags

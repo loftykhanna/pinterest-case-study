@@ -1,0 +1,39 @@
+.container {
+  @apply w-full relative;
+}
+
+.grid {
+  @apply flex gap-4 w-full items-start;
+}
+
+.column {
+  @apply flex-1 min-w-0 flex flex-col gap-4;
+}
+
+.columnVirtual {
+  @apply relative flex-1 min-w-0;
+}
+
+.virtualItem {
+  @apply absolute top-0 left-0 w-full;
+}
+
+.sentinel {
+  @apply h-20 w-full shrink-0 pointer-events-none;
+}
+
+.empty {
+  @apply text-center py-12 px-6 text-pin-gray text-base;
+}
+
+.loading {
+  @apply text-center p-6 text-pin-gray;
+}
+
+.loadingText {
+  @apply m-0;
+}
+
+.slowLoading {
+  @apply mt-2 text-sm text-pin-gray;
+}

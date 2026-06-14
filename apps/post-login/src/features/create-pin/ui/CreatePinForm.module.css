@@ -1,0 +1,66 @@
+.form {
+  @apply grid grid-cols-[270px_1fr] gap-8 items-start;
+}
+
+.mediaColumn {
+  @apply sticky top-[88px];
+}
+
+.fieldsColumn {
+  @apply flex flex-col gap-3;
+}
+
+.field {
+  @apply flex flex-col gap-1 px-4 py-3.5 rounded-pin bg-pin-gray-light border-2 border-transparent;
+  transition: border-color 0.15s, background 0.15s, opacity 0.15s;
+}
+
+.field:focus-within:not(.fieldDisabled) {
+  @apply bg-[#e8e8e8];
+}
+
+.fieldDisabled {
+  @apply opacity-[0.55] pointer-events-none;
+}
+
+.fieldInvalid {
+  @apply border-pin-red;
+}
+
+.fieldLabel {
+  @apply text-xs font-semibold text-pin-gray;
+}
+
+.fieldInput,
+.fieldTextarea {
+  @apply w-full p-0 border-0 bg-transparent text-base text-pin-dark outline-none resize-none;
+  font-family: inherit;
+}
+
+.fieldInput:disabled,
+.fieldTextarea:disabled {
+  @apply cursor-not-allowed text-[#b5b5b5];
+}
+
+.fieldTextarea {
+  @apply min-h-[72px] leading-snug;
+}
+
+.fieldInput::placeholder,
+.fieldTextarea::placeholder {
+  @apply text-[#b5b5b5] font-normal;
+}
+
+.fieldError {
+  @apply mt-1 text-[13px] text-pin-red;
+}
+
+@media (max-width: 720px) {
+  .form {
+    @apply grid-cols-1;
+  }
+
+  .mediaColumn {
+    @apply static;
+  }
+}

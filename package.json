@@ -1,0 +1,30 @@
+{
+  "name": "pinterest-case-study",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@8.14.0",
+  "engines": {
+    "node": ">=18",
+    "pnpm": "8.x"
+  },
+  "scripts": {
+    "postinstall": "node scripts/setup-env.mjs",
+    "dev": "turbo run dev --parallel",
+    "dev:next": "pnpm --filter pre-login dev",
+    "dev:react": "pnpm --filter post-login dev",
+    "build": "turbo run build",
+    "seed": "tsx scripts/seed.ts",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "test:e2e": "playwright test",
+    "docs:diagrams": "mmdc -i docs/diagrams/system-overview.mmd -o docs/diagrams/system-overview.svg && mmdc -i docs/diagrams/search-flow.mmd -o docs/diagrams/search-flow.svg && mmdc -i docs/diagrams/seo-flow.mmd -o docs/diagrams/seo-flow.svg"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^11.4.2",
+    "@playwright/test": "^1.49.1",
+    "dotenv": "^16.4.7",
+    "tsx": "^4.19.2",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2"
+  }
+}

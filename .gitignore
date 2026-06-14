@@ -1,0 +1,25 @@
+node_modules/
+.next/
+dist/
+*.tsbuildinfo
+.turbo/
+
+# Local env
+#.env
+#.env.local
+#.env*.local
+
+# Database & uploads
+apps/pre-login/data/
+# unsplash_cache table lives inside pins.db
+apps/pre-login/public/uploads/*
+!apps/pre-login/public/uploads/.gitkeep
+
+# OS
+.DS_Store
+*.log
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/

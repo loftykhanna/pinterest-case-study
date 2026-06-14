@@ -1,0 +1,19 @@
+.panel {
+  @apply max-w-[480px] mx-auto my-12 p-6 text-center rounded-pin-lg bg-pin-gray-light;
+}
+
+.title {
+  @apply m-0 mb-2 text-lg font-bold text-pin-dark;
+}
+
+.message {
+  @apply m-0 text-[15px] leading-normal text-pin-gray;
+}
+
+.hint {
+  @apply mt-3 text-sm text-pin-gray;
+}
+
+.hint code {
+  @apply text-[13px];
+}

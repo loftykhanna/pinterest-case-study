@@ -1,0 +1,23 @@
+.header {
+  @apply flex items-center justify-between px-6 py-4 border-b border-pin-border bg-pin-white sticky top-0 z-50;
+}
+
+.logo {
+  @apply text-2xl font-bold text-pin-red no-underline;
+}
+
+.nav {
+  @apply flex items-center gap-4;
+}
+
+.navLink {
+  @apply text-pin-dark no-underline font-medium text-[15px];
+}
+
+.navLink:hover {
+  @apply text-pin-red;
+}
+
+.user {
+  @apply text-sm text-pin-gray;
+}

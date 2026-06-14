@@ -1,0 +1,7 @@
+.page {
+  @apply flex flex-col gap-8;
+}
+
+.searchSection {
+  @apply flex justify-center py-2 pb-4;
+}
