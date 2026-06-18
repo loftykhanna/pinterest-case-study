@@ -1,13 +1,26 @@
 import type { Pin } from '@pins/types';
 import { GRID_COLUMN_WIDTH } from './image-url';
 
-const CARD_TEXT_HEIGHT = 72;
+/** p-3 padding + 2-line title + 2-line description (line-clamp) */
+const CARD_TEXT_HEIGHT = 104;
 const CARD_GAP = 16;
 
-/** Estimate rendered card height for shortest-column placement */
-export function estimatePinHeight(pin: Pin, columnWidth = GRID_COLUMN_WIDTH): number {
+/** Card body height without inter-card gap (used by the column virtualizer). */
+export function estimatePinContentHeight(
+  pin: Pin,
+  columnWidth = GRID_COLUMN_WIDTH,
+): number {
+  if (pin.width <= 0) return CARD_TEXT_HEIGHT;
   const imageHeight = (pin.height / pin.width) * columnWidth;
-  return imageHeight + CARD_TEXT_HEIGHT + CARD_GAP;
+  return imageHeight + CARD_TEXT_HEIGHT;
+}
+
+/** Estimate rendered card height for shortest-column placement */
+export function estimatePinHeight(
+  pin: Pin,
+  columnWidth = GRID_COLUMN_WIDTH,
+): number {
+  return estimatePinContentHeight(pin, columnWidth) + CARD_GAP;
 }
 
 /**
@@ -17,6 +30,7 @@ export function estimatePinHeight(pin: Pin, columnWidth = GRID_COLUMN_WIDTH): nu
 export function distributeToMasonryColumns(
   pins: Pin[],
   columnCount: number,
+  columnWidth = GRID_COLUMN_WIDTH,
 ): Pin[][] {
   const columns: Pin[][] = Array.from({ length: columnCount }, () => []);
   const columnHeights = Array<number>(columnCount).fill(0);
@@ -30,8 +44,9 @@ export function distributeToMasonryColumns(
     }
 
     columns[shortestIndex].push(pin);
-    columnHeights[shortestIndex] += estimatePinHeight(pin);
+    columnHeights[shortestIndex] += estimatePinHeight(pin, columnWidth);
   }
 
+  console.log('columns', columns);
   return columns;
 }

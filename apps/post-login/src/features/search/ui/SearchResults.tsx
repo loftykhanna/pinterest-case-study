@@ -15,6 +15,9 @@ export function SearchResults() {
   const addRecentSearch = useSearchStore((s) => s.addRecentSearch);
   const [slowLoading, setSlowLoading] = useState(false);
 
+console.log('submittedQuery', submittedQuery);
+
+
   const {
     data,
     fetchNextPage,
@@ -27,6 +30,9 @@ export function SearchResults() {
 
   const pins = flattenSearchPages(data);
   const firstPin = data?.pages[0]?.pins[0];
+  console.log('pins', pins);
+  console.log('data', data);
+  console.log('firstPin', firstPin);
 
   useEffect(() => {
     if (!isLoading) {

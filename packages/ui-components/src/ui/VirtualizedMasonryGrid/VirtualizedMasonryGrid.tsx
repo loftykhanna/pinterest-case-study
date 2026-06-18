@@ -6,6 +6,19 @@ import { useInfiniteScroll } from '../../hooks/useInfiniteScroll';
 import { useColumnCount } from '../../hooks/useMediaQuery';
 import { GRID_COLUMN_WIDTH } from '../../lib/image-url';
 import { distributeToMasonryColumns } from '../../lib/masonry';
+
+const COLUMN_GAP = 16;
+
+function measureColumnWidth(
+  gridWidth: number,
+  columnCount: number,
+): number {
+  if (columnCount <= 0) return GRID_COLUMN_WIDTH;
+  return Math.max(
+    (gridWidth - COLUMN_GAP * (columnCount - 1)) / columnCount,
+    1,
+  );
+}
 import { PinCard } from '../PinCard/PinCard';
 import { VirtualizedMasonryColumn } from './VirtualizedMasonryColumn';
 import styles from './VirtualizedMasonryGrid.module.css';
@@ -37,6 +50,7 @@ export function VirtualizedMasonryGrid({
   const columnCount = useColumnCount();
   const gridRef = useRef<HTMLDivElement>(null);
   const [scrollMargin, setScrollMargin] = useState(0);
+  const [columnWidth, setColumnWidth] = useState(GRID_COLUMN_WIDTH);
   const useVirtualization = pins.length >= VIRTUALIZE_THRESHOLD;
 
   const sentinelRef = useInfiniteScroll({
@@ -46,22 +60,29 @@ export function VirtualizedMasonryGrid({
   });
 
   const columns = useMemo(
-    () => distributeToMasonryColumns(pins, columnCount),
-    [pins, columnCount],
+    () => distributeToMasonryColumns(pins, columnCount, columnWidth),
+    [pins, columnCount, columnWidth],
   );
 
   useLayoutEffect(() => {
-    if (!useVirtualization || !gridRef.current) return;
+    const grid = gridRef.current;
+    if (!grid) return;
 
-    const updateScrollMargin = () => {
-      if (gridRef.current) {
-        setScrollMargin(gridRef.current.offsetTop);
+    const updateLayout = () => {
+      setColumnWidth(measureColumnWidth(grid.clientWidth, columnCount));
+      if (useVirtualization) {
+        setScrollMargin(grid.offsetTop);
       }
     };
 
-    updateScrollMargin();
-    window.addEventListener('resize', updateScrollMargin);
-    return () => window.removeEventListener('resize', updateScrollMargin);
+    updateLayout();
+    const observer = new ResizeObserver(updateLayout);
+    observer.observe(grid);
+    window.addEventListener('resize', updateLayout);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', updateLayout);
+    };
   }, [useVirtualization, pins.length, columnCount]);
 
   if (isInitialLoading && pins.length === 0) {
@@ -92,6 +113,7 @@ export function VirtualizedMasonryGrid({
                 key={colIndex}
                 pins={columnPins}
                 scrollMargin={scrollMargin}
+                columnWidth={columnWidth}
                 onPinClick={onPinClick}
               />
             ))
@@ -101,7 +123,7 @@ export function VirtualizedMasonryGrid({
                   <PinCard
                     key={pin.id}
                     pin={pin}
-                    columnWidth={GRID_COLUMN_WIDTH}
+                    columnWidth={columnWidth}
                     onClick={onPinClick}
                   />
                 ))}

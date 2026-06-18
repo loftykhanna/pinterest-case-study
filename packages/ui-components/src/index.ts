@@ -16,5 +16,9 @@ export {
   getOptimizedImageUrl,
   GRID_COLUMN_WIDTH,
 } from './lib/image-url';
-export { distributeToMasonryColumns, estimatePinHeight } from './lib/masonry';
+export {
+  distributeToMasonryColumns,
+  estimatePinContentHeight,
+  estimatePinHeight,
+} from './lib/masonry';
 export { cn } from './lib/cn';

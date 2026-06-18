@@ -76,15 +76,34 @@ describe('search.service', () => {
   });
 
   describe('getSuggestions', () => {
-    it('returns titles matching the query prefix', () => {
+    it('returns titles matching the query prefix', async () => {
       seedTestPin({ title: 'Sunset Beach Walk' });
       seedTestPin({ title: 'Mountain Sunset' });
 
-      const suggestions = getSuggestions('sun');
+      const suggestions = await getSuggestions('sun');
 
       expect(suggestions.length).toBeGreaterThan(0);
       expect(suggestions.some((s) => s.toLowerCase().includes('sun'))).toBe(
         true,
+      );
+    });
+
+    it('falls back to unsplash titles when no local pins match', async () => {
+      const suggestions = await getSuggestions('garden');
+
+      expect(suggestions.length).toBeGreaterThan(0);
+      expect(suggestions[0]).toBe(unsplashPin.title);
+    });
+
+    it('places local suggestions before unsplash suggestions', async () => {
+      seedTestPin({ title: 'Local Garden Pin' });
+
+      const suggestions = await getSuggestions('garden');
+
+      expect(suggestions[0]).toBe('Local Garden Pin');
+      expect(suggestions).toContain(unsplashPin.title);
+      expect(suggestions.indexOf('Local Garden Pin')).toBeLessThan(
+        suggestions.indexOf(unsplashPin.title),
       );
     });
   });

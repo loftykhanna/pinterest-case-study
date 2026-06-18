@@ -2,7 +2,8 @@
 
 import type { Pin } from '@pins/types';
 import { useWindowVirtualizer } from '@tanstack/react-virtual';
-import { estimatePinHeight } from '../../lib/masonry';
+import { useLayoutEffect } from 'react';
+import { estimatePinContentHeight } from '../../lib/masonry';
 import { GRID_COLUMN_WIDTH } from '../../lib/image-url';
 import { PinCard } from '../PinCard/PinCard';
 import styles from './VirtualizedMasonryGrid.module.css';
@@ -12,21 +13,28 @@ const COLUMN_GAP = 16;
 type VirtualizedMasonryColumnProps = {
   pins: Pin[];
   scrollMargin: number;
+  columnWidth: number;
   onPinClick?: (pin: Pin) => void;
 };
 
 export function VirtualizedMasonryColumn({
   pins,
   scrollMargin,
+  columnWidth,
   onPinClick,
 }: VirtualizedMasonryColumnProps) {
   const virtualizer = useWindowVirtualizer({
     count: pins.length,
-    estimateSize: (index) => estimatePinHeight(pins[index], GRID_COLUMN_WIDTH),
+    estimateSize: (index) =>
+      estimatePinContentHeight(pins[index], columnWidth),
     scrollMargin,
     gap: COLUMN_GAP,
     overscan: 4,
   });
+
+  useLayoutEffect(() => {
+    virtualizer.measure();
+  }, [columnWidth, pins.length]);
 
   return (
     <div
@@ -38,6 +46,8 @@ export function VirtualizedMasonryColumn({
         return (
           <div
             key={pin.id}
+            data-index={virtualItem.index}
+            ref={virtualizer.measureElement}
             className={styles.virtualItem}
             style={{
               transform: `translateY(${virtualItem.start}px)`,
@@ -45,7 +55,7 @@ export function VirtualizedMasonryColumn({
           >
             <PinCard
               pin={pin}
-              columnWidth={GRID_COLUMN_WIDTH}
+              columnWidth={columnWidth}
               onClick={onPinClick}
             />
           </div>

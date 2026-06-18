@@ -17,15 +17,12 @@ export async function searchPins(
   let hasMore = false;
 
   if (trimmed) {
-    const unsplash = await searchUnsplashPhotos(trimmed, page, limit);
-    pins = unsplash.pins;
-    hasMore = unsplash.hasMore;
+    const local =
+      page === 1 ? pinRepository.searchLocal(trimmed, limit) : [];
 
-    // User-created pins (local DB) appear first on page 1
-    if (page === 1) {
-      const local = pinRepository.searchLocal(trimmed, limit);
-      pins = [...local, ...pins];
-    }
+    const unsplash = await searchUnsplashPhotos(trimmed, page, limit);
+    pins = [...local, ...unsplash.pins];
+    hasMore = unsplash.hasMore;
   } else {
     const unsplash = await fetchUnsplashFeed(page, limit);
     pins = unsplash.pins;
@@ -44,6 +41,42 @@ export async function searchPins(
   };
 }
 
-export function getSuggestions(query: string, limit = 8): string[] {
-  return pinRepository.getSuggestions(query, limit);
+export async function getSuggestions(
+  query: string,
+  limit = 8,
+): Promise<string[]> {
+  const trimmed = query.trim();
+  if (!trimmed) return [];
+
+  const local: string[] = [];
+  const seen = new Set<string>();
+
+  for (const pin of pinRepository.searchLocal(trimmed, limit)) {
+    const key = pin.title.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    local.push(pin.title);
+    if (local.length >= limit) break;
+  }
+
+  const remaining = limit - local.length;
+  if (remaining <= 0) return local;
+
+  try {
+    const { pins } = await searchUnsplashPhotos(trimmed, 1, remaining);
+    const merged = [...local];
+
+    for (const pin of pins) {
+      if (merged.length >= limit) break;
+      const key = pin.title.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        merged.push(pin.title);
+      }
+    }
+
+    return merged;
+  } catch {
+    return local;
+  }
 }
